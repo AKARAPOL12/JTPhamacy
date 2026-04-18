@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remove One File from Multiple File Input</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<input type="file" id="fileInput" multiple>
+<ul id="fileList"></ul>
+<button id="removeFirstFile">Remove First File</button>
+
+<script>
+$(document).ready(function(){
+    $('#fileInput').on('change', updateFileList);
+
+    $('#removeFirstFile').click(function(){
+        removeFile(0);
+    });
+
+    function updateFileList() {
+        const fileList = $('#fileInput')[0].files;
+        const fileListContainer = $('#fileList');
+        fileListContainer.empty();
+
+        for (let i = 0; i < fileList.length; i++) {
+            fileListContainer.append(`<li>${fileList[i].name}</li>`);
+        }
+    }
+
+    function removeFile(index) {
+        const input = $('#fileInput')[0];
+        const dt = new DataTransfer();
+        const { files } = input;
+
+        for (let i = 0; i < files.length; i++) {
+            if (i !== index) {
+                dt.items.add(files[i]);
+            }
+        }
+
+        input.files = dt.files;
+        updateFileList();
+    }
+});
+</script>
+
+</body>
+</html>

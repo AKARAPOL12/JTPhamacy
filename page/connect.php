@@ -6,9 +6,9 @@
 	date_default_timezone_set('UTC');
 			
 	$myServer 	= "localhost";
-	$myUser 	= "zppszwh5";
-	$myPass 	= "12062542Kk";
-	$myDB 		= "zppszwh5_phamacy"; 		
+	$myUser 	= "zupglszw_phamacy";
+	$myPass 	= "z2HsQcUEaQXGvwZYnWrh";
+	$myDB 		= "zupglszw_phamacy"; 		
 	// $myServer 	= "localhost";
 	// $myUser 	= "root";
 	// $myPass 	= "";
